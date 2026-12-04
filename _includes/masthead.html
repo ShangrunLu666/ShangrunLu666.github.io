@@ -1,35 +1,16 @@
 {% include base_path %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg{% if page.url == '/' %} is-active{% endif %}"><a href="{{ base_path }}/"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            {% assign link_active = false %}
-            {% if page.url == link.url %}
-              {% assign link_active = true %}
-            {% elsif page.collection == 'publications' and link.url == '/publications/' %}
-              {% assign link_active = true %}
-            {% elsif page.collection == 'sharing' and link.url == '/sharing/' %}
-              {% assign link_active = true %}
-            {% elsif page.collection == 'life' and link.url == '/life/' %}
-              {% assign link_active = true %}
-            {% elsif page.collection == 'relationship' and link.url == '/relationship/' %}
-              {% assign link_active = true %}
-            {% endif %}
-            <li class="masthead__menu-item{% if link_active %} is-active{% endif %}"><a href="{{ domain }}{{ link.url }}"{% if link_active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
+<header class="home-header home-wrap">
+  <a class="home-brand" href="{{ base_path }}/" aria-label="Shangrun Lu homepage">
+    <img src="{{ base_path }}/images/profile.png" alt="路尚润" width="44" height="44">
+    <span>{{ site.title }}<span class="home-brand-sub">RESEARCH PROFILE</span></span>
+  </a>
+  <nav class="home-nav" aria-label="Main navigation">
+    {% include navigation-links.html %}
+  </nav>
+  <details class="home-mobile-menu">
+    <summary>Menu <span aria-hidden="true">＋</span></summary>
+    <nav aria-label="Mobile navigation">
+      {% include navigation-links.html %}
+    </nav>
+  </details>
+</header>

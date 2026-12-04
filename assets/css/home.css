@@ -1,0 +1,153 @@
+/* Ice-blue academic homepage. Scoped to this layout; existing pages keep their layout. */
+body.academic-home {
+  --home-paper: #f7fbfe;
+  --home-card: #fff;
+  --home-soft: #eaf3fa;
+  --home-blue: #245f91;
+  --home-ink: #162d41;
+  --home-muted: #52697c;
+  --home-line: #c9dae7;
+  margin: 0;
+  padding: 0;
+  color: var(--home-ink);
+  background: var(--home-paper);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: visible;
+}
+.academic-home *, .academic-home *::before, .academic-home *::after { box-sizing: border-box; }
+.academic-home a { color: inherit; text-decoration: none; }
+.academic-home a:hover { color: var(--home-blue); text-decoration: underline; text-underline-offset: .22em; }
+.academic-home a:focus-visible, .academic-home summary:focus-visible { outline: 3px solid var(--home-blue); outline-offset: 5px; }
+.academic-home img { display: block; max-width: 100%; }
+.academic-home h1, .academic-home h2, .academic-home h3, .academic-home p, .academic-home figure, .academic-home ul { margin: 0; }
+.academic-home .home-wrap { width: min(1136px, calc(100% - 80px)); max-width: none; margin-inline: auto; }
+.academic-home #main.home-main { display: block; width: min(1136px, calc(100% - 80px)); max-width: none; padding: 0; margin-top: 0; margin-bottom: 0; animation: none; }
+.academic-home .home-main::after { display: none; }
+.home-skip { position: absolute; z-index: 30; left: 1rem; top: -6rem; padding: .6rem 1rem; background: var(--home-card); }
+.home-skip:focus { top: 1rem; }
+.home-header { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border-bottom: 1px solid var(--home-line); }
+.home-brand { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 600; line-height: 1.2; }
+.home-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.home-brand-sub { display: block; margin-top: 7px; font-size: 11px; letter-spacing: .12em; font-weight: 400; color: var(--home-muted); }
+.home-nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; }
+.home-nav a { padding: 12px 0; }
+.home-mobile-menu { display: none; }
+.home-hero { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-areas: "intro focus" "actions focus"; column-gap: 60px; row-gap: 30px; padding-block: 64px 72px; }
+.home-intro { grid-area: intro; min-width: 0; }
+.academic-home .home-eyebrow { color: var(--home-muted); font-size: 12px; letter-spacing: .13em; }
+.academic-home .home-intro h1 { margin: 22px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 5.8vw, 76px); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
+.home-name-cn { display: block; margin-top: 16px; font: 400 25px/1.4 "Microsoft YaHei", "PingFang SC", sans-serif; letter-spacing: .04em; }
+.academic-home .home-affiliation { margin-bottom: 20px; color: var(--home-muted); font-size: 15px; }
+.academic-home .home-statement { font-size: 20px; line-height: 1.8; max-width: 500px; }
+.academic-home .home-topics { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin-top: 23px; list-style: none; }
+.home-topics li { padding: 3px 9px; font-size: 12px; color: var(--home-muted); border: 1px solid var(--home-line); border-radius: 24px; }
+.home-actions { grid-area: actions; display: flex; gap: 14px; align-self: end; }
+.home-action { display: flex; align-items: center; min-height: 62px; padding: 12px 22px; min-width: 150px; border: 1px solid var(--home-line); border-radius: 2px; font-size: 16px; font-weight: 600; }
+.home-action small { display: block; font-size: 12px; font-weight: 400; line-height: 1.5; }
+.academic-home .home-action-primary { color: #fff; background: var(--home-blue); border-color: var(--home-blue); }
+.academic-home .home-action-primary:hover { color: #fff; background: #194d78; }
+.home-action-secondary { background: var(--home-card); }
+.home-focus { grid-area: focus; align-self: stretch; min-width: 0; min-height: 410px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--home-line); background: var(--home-card); box-shadow: 12px 14px 0 var(--home-soft); }
+.home-focus-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; color: var(--home-muted); font-size: 11px; }
+.academic-home .home-focus-top h2 { font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: .11em; }
+.home-focus-figures { display: grid; grid-template-columns: 1.8fr 1fr; align-items: center; gap: 18px; padding-block: 20px 10px; flex: 1; }
+.home-focus-figure { min-width: 0; }
+.home-focus-image { display: flex; align-items: center; justify-content: center; height: 245px; }
+.home-focus-image img { width: 100%; height: 100%; object-fit: contain; }
+.academic-home .home-focus-figure figcaption { padding-top: 14px; font: 400 14px/1.6 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--home-ink); }
+.home-focus-credit { display: block; font-size: 11px; color: var(--home-muted); margin-top: 3px; }
+.academic-home .home-figure-note { padding-top: 12px; margin-top: 8px; border-top: 1px solid var(--home-line); color: var(--home-muted); font-size: 12px; }
+.home-section { border-top: 1px solid var(--home-line); padding-block: 30px 58px; }
+.home-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+.academic-home .home-section-heading h2 { margin-top: 8px; font-size: 30px; font-weight: 400; letter-spacing: -.02em; }
+.home-text-link { font-size: 14px; color: var(--home-blue); border-bottom: 1px solid var(--home-line); padding-bottom: 3px; }
+.home-paper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.home-paper { min-width: 0; display: flex; align-items: start; gap: 20px; border-top: 1px solid var(--home-line); padding-top: 22px; }
+.home-paper-image { display: flex; align-items: center; justify-content: center; flex: 0 0 140px; height: 158px; padding: 10px; border: 1px solid var(--home-line); background: var(--home-soft); }
+.home-paper-image img { width: 100%; height: 100%; object-fit: contain; }
+.home-paper-body { min-width: 0; }
+.academic-home .home-paper-meta { margin-bottom: 7px; color: var(--home-blue); font-size: 12px; }
+.academic-home .home-paper h3 { font-size: 16px; font-weight: 500; line-height: 1.45; margin-bottom: 10px; overflow-wrap: anywhere; }
+.academic-home .home-paper-authors { margin-bottom: 10px; font-size: 12px; line-height: 1.65; color: var(--home-muted); }
+.home-paper-pdf { font-size: 14px; color: var(--home-blue); }
+.home-honors-recent { display: grid; grid-template-columns: 105px 1fr; gap: 24px; padding: 4px 0 26px; }
+.home-honors-recent time { color: var(--home-muted); }
+.home-disclosure { border-top: 1px solid var(--home-line); padding-top: 18px; }
+.home-disclosure summary { width: fit-content; min-height: 44px; cursor: pointer; color: var(--home-blue); }
+.academic-home .home-disclosure h3 { font-size: 16px; font-weight: 500; margin: 22px 0 10px; }
+.academic-home .home-disclosure ul { padding-left: 20px; margin: 0 0 24px; color: var(--home-muted); }
+.home-profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.academic-home .home-profile-grid h3 { font-size: 18px; font-weight: 500; margin-bottom: 18px; }
+.academic-home .home-profile-grid p { margin-bottom: 18px; color: var(--home-muted); }
+.home-profile-grid a, .home-sharing a { color: var(--home-blue); text-decoration: underline; text-underline-offset: .22em; }
+.academic-home .home-sharing p { margin-bottom: 18px; color: var(--home-muted); }
+.home-destinations { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 10px; }
+.academic-home .home-footer { padding-block: 26px 36px; border-top: 1px solid var(--home-line); color: var(--home-muted); }
+.home-contact { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; font-size: 14px; }
+.home-footer .page__footer-follow { margin-bottom: 12px; }
+.home-footer .page__footer-follow li, .home-footer .page__footer-copyright { font-size: 12px; }
+.home-footer .page__footer-follow ul { padding: 0; }
+@media (max-width: 1000px) {
+  .home-hero { column-gap: 32px; }
+  .home-nav { gap: 20px; }
+  .home-paper-image { flex-basis: 110px; height: 140px; }
+  .home-focus { padding: 18px; }
+  .home-focus-figures { gap: 12px; }
+  .home-focus-image { height: 220px; }
+  .home-focus-figure figcaption { overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .academic-home .home-wrap { width: calc(100% - 44px); }
+  .academic-home #main.home-main { width: calc(100% - 44px); }
+  .home-header { min-height: 76px; gap: 12px; }
+  .home-brand { font-size: 16px; }
+  .home-brand img { width: 34px; height: 34px; }
+  .home-brand-sub { font-size: 10px; margin-top: 4px; letter-spacing: .06em; }
+  .home-nav { display: none; }
+  .home-mobile-menu { display: block; position: relative; font-size: 14px; }
+  .home-mobile-menu summary { display: flex; align-items: center; gap: 20px; min-height: 44px; list-style: none; cursor: pointer; }
+  .home-mobile-menu summary::-webkit-details-marker { display: none; }
+  .home-mobile-menu[open] summary span { transform: rotate(45deg); }
+  .home-mobile-menu nav { position: absolute; z-index: 20; right: 0; top: 50px; width: min(245px, calc(100vw - 44px)); padding: 12px 20px; background: var(--home-card); border: 1px solid var(--home-line); box-shadow: 0 10px 30px #162d4112; }
+  .home-mobile-menu nav a { display: block; padding: 10px 0; min-height: 44px; font-size: 16px; }
+  .home-hero { display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding-block: 28px 36px; }
+  .academic-home .home-eyebrow { font-size: 11px; letter-spacing: .08em; }
+  .academic-home .home-intro h1 { font-size: clamp(38px, 11vw, 54px); margin: 15px 0; letter-spacing: -.045em; }
+  .home-name-cn { font-size: 22px; margin-top: 12px; }
+  .academic-home .home-affiliation { font-size: 12px; line-height: 1.8; margin-bottom: 14px; }
+  .academic-home .home-statement { font-size: 16px; line-height: 1.9; }
+  .academic-home .home-topics { margin-top: 16px; gap: 6px; }
+  .home-topics li { font-size: 11px; padding: 3px 7px; }
+  .home-actions { align-self: stretch; display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+  .home-action { min-width: 0; min-height: 60px; padding: 10px 15px; font-size: 14px; }
+  .home-action small { font-size: 11px; }
+  .home-focus { padding: 15px; min-height: 0; box-shadow: 6px 7px 0 var(--home-soft); }
+  .home-focus-top { font-size: 10px; gap: 6px; }
+  .academic-home .home-focus-top h2 { font-size: 10px; letter-spacing: .06em; }
+  .home-focus-figures { padding-block: 12px 4px; gap: 12px; grid-template-columns: 1.8fr 1fr; }
+  .home-focus-image { height: 145px; }
+  .academic-home .home-focus-figure figcaption { font-size: 11px; padding-top: 6px; }
+  .home-focus-credit { font-size: 10px; margin-top: 2px; }
+  .academic-home .home-figure-note { font-size: 11px; padding-top: 8px; margin-top: 6px; }
+  .home-section { padding-block: 24px 36px; }
+  .home-section-heading { gap: 14px; margin-bottom: 20px; }
+  .academic-home .home-section-heading h2 { font-size: 25px; }
+  .home-text-link { font-size: 13px; white-space: nowrap; }
+  .home-paper-grid { grid-template-columns: 1fr; gap: 24px; }
+  .home-paper { gap: 16px; padding-top: 18px; }
+  .home-paper-image { flex-basis: 92px; height: 125px; padding: 5px; }
+  .academic-home .home-paper h3 { font-size: 16px; }
+  .home-honors-recent { grid-template-columns: 78px 1fr; gap: 14px; }
+  .home-profile-grid { grid-template-columns: 1fr; gap: 28px; }
+  .home-contact { flex-direction: column; font-size: 12px; }
+  .home-contact a { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { .academic-home a { transition: none; } }
+@media print {
+  .home-nav, .home-mobile-menu, .home-actions, .home-skip { display: none; }
+  .academic-home .home-wrap { width: 100%; }
+  .home-focus { box-shadow: none; }
+  .home-paper, .home-focus { break-inside: avoid; }
+}

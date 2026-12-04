@@ -1,0 +1,47 @@
+<section class="home-hero" aria-label="Researcher introduction">
+  <div class="home-intro">
+    <p class="home-eyebrow">Peking University · PhD Student</p>
+    <h1>Shangrun Lu<span class="home-name-cn">路尚润</span></h1>
+    <p class="home-affiliation"><a href="https://www.pku.edu.cn/">北京大学</a><a href="https://www.mse.pku.edu.cn/">材料科学与工程学院</a> · 博士生</p>
+    <p class="home-statement">研究拓扑磁性材料、电镜原位表征与 AI for Science。</p>
+    <ul class="home-topics" aria-label="Research areas"><li>拓扑磁性</li><li>原位电镜 / 4D-STEM</li><li>AI for Science</li></ul>
+  </div>
+  <div class="home-actions">
+    <a class="home-action home-action-primary" href="{{ base_path }}/publications/"><span>Publications<small>查看论文</small></span></a>
+    <a class="home-action home-action-secondary" href="{{ base_path }}/cv/"><span>CV<small>中文 / English</small></span></a>
+  </div>
+  <section class="home-focus" aria-labelledby="home-focus-title">
+    <div class="home-focus-top"><h2 id="home-focus-title">RESEARCH IN FOCUS</h2><span>Advanced Materials · 2026</span></div>
+    <div class="home-focus-figures">
+      {% for item in site.data.home_research.focus %}
+        {% assign publication_path = item.id | prepend: '_publications/' | append: '.md' %}
+        {% assign paper = site.publications | where: 'relative_path', publication_path | first %}
+        <figure class="home-focus-figure">
+          <a class="home-focus-image" href="{{ paper.url | prepend: base_path }}" aria-label="{{ paper.title | escape }}"><img src="{{ item.image | prepend: base_path }}" alt="{{ item.alt | escape }}" width="{% if forloop.first %}452{% else %}184{% endif %}" height="{% if forloop.first %}240{% else %}319{% endif %}" fetchpriority="high"></a>
+          <figcaption><a href="{{ paper.url | prepend: base_path }}">{{ item.label }}</a><a class="home-focus-credit" href="{{ paper.paperurl }}">{{ item.credit }}</a></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <p class="home-figure-note">已发表论文图局部</p>
+  </section>
+</section>
+
+<section class="home-section home-works" aria-labelledby="home-works-title">
+  <div class="home-section-heading"><div><p class="home-eyebrow">SELECTED PUBLICATIONS</p><h2 id="home-works-title">代表性文章</h2></div><a class="home-text-link" href="{{ base_path }}/publications/">全部论文</a></div>
+  <div class="home-paper-grid">
+    {% for item in site.data.home_research.selected %}
+      {% assign publication_path = item.id | prepend: '_publications/' | append: '.md' %}
+      {% assign paper = site.publications | where: 'relative_path', publication_path | first %}
+      <article class="home-paper">
+        {% if item.image %}<a class="home-paper-image" href="{{ paper.url | prepend: base_path }}" aria-label="{{ paper.title | escape }}"><img src="{{ item.image | prepend: base_path }}" alt="{{ item.alt | escape }}" width="240" height="160" loading="lazy"></a>{% endif %}
+        <div class="home-paper-body">
+          <p class="home-paper-meta">{{ paper.venue }} · {{ paper.date | date: '%Y' }}</p>
+          <h3><a href="{{ paper.url | prepend: base_path }}">{{ paper.title }}</a></h3>
+          {% assign authors = paper.citation | split: paper.title | first | strip %}
+          <p class="home-paper-authors">{{ authors | escape | replace: 'S. Lu', '<strong>S. Lu</strong>' }}</p>
+          <a class="home-paper-pdf" href="{{ paper.paperurl }}">论文 PDF</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

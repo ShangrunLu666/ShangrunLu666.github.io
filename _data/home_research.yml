@@ -1,0 +1,28 @@
+# Display references only. Titles, dates, author lists and URLs come from
+# _publications; neither collection ordering nor publication metadata is changed.
+focus:
+  # Public source: files/2026-helicity-dependent-anisotropic-skyrmions.pdf
+  - id: 2026-helicity-dependent-anisotropic-skyrmions
+    image: /images/research/am-confined-skyrmions.png
+    alt: "Advanced Materials 2026 已发表图局部：PBC 与纳米条带中的斯格明子磁结构"
+    label: "受限各向异性斯格明子"
+    credit: "AM · 2026 · e75203"
+  # Public source: files/2026-layer-dependent-3d-topological-spin-textures.pdf
+  - id: 2026-layer-dependent-3d-topological-spin-textures
+    image: /images/research/am-hybrid-string.png
+    alt: "Advanced Materials 2026 已发表图局部：沿厚度方向变化的三维拓扑自旋结构"
+    label: "三维拓扑磁结构"
+    credit: "AM · 2026 · e74896"
+
+# Retain the representative-publication order used in the approved preview / CV.
+selected:
+  - id: 2026-graph-learning-solid-to-conformal-skyrmion-lattices
+    image: /images/research/afm-conformal-lattice.png
+    alt: "已发表 AFM 论文中的共形斯格明子晶格映射"
+  - id: 2026-helicity-dependent-anisotropic-skyrmions
+    image: /images/research/am-confined-skyrmions.png
+    alt: "已发表 AM 论文中的受限斯格明子磁结构"
+  - id: 2026-layer-dependent-3d-topological-spin-textures
+    image: /images/research/am-hybrid-string-overview.png
+    alt: "已发表 AM 论文中的三维拓扑自旋结构与晶格"
+  - id: 2026-conformal-skyrmion-lattice-dynamics

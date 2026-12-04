@@ -1,0 +1,23 @@
+---
+layout: compress
+---
+{% include base_path %}
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+  <body class="academic-home">
+    <a class="home-skip" href="#main">跳转到正文</a>
+    {% include masthead.html %}
+    <main id="main" class="home-main home-wrap">
+      {{ content }}
+    </main>
+    <footer class="home-footer home-wrap">
+      <div class="home-contact"><span>Shangrun Lu · Peking University</span><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></div>
+      {% include footer.html %}
+    </footer>
+    {% include analytics.html %}
+  </body>
+</html>

@@ -1,0 +1,5 @@
+{% assign collection_url = page.collection | prepend: '/' | append: '/' %}
+{% for link in site.data.navigation.main %}
+  {% if link.url contains '://' %}{% assign nav_url = link.url %}{% else %}{% assign nav_url = link.url | prepend: base_path %}{% endif %}
+  <a href="{{ nav_url }}"{% if page.url == link.url or collection_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+{% endfor %}
