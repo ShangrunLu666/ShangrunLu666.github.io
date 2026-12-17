@@ -1,5 +1,5 @@
+<a href="{{ base_path }}/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
 {% assign collection_url = page.collection | prepend: '/' | append: '/' %}
 {% for link in site.data.navigation.main %}
-  {% if link.url contains '://' %}{% assign nav_url = link.url %}{% else %}{% assign nav_url = link.url | prepend: base_path %}{% endif %}
-  <a href="{{ nav_url }}"{% if page.url == link.url or collection_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+  <a href="{% unless link.url contains '://' %}{{ base_path }}{% endunless %}{{ link.url }}"{% if page.url == link.url or collection_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}{% if link.url == '/cv/' %}<span class="out" aria-hidden="true">↗</span>{% endif %}</a>
 {% endfor %}

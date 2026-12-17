@@ -1,45 +1,43 @@
-
-    <!DOCTYPE html>
-    <html>
-    <head>
-    	<title>Leaflet debug page</title>
-
-    	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.css" />
-    	<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.js"></script>
-    	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    	<link rel="stylesheet" href="leaflet_dist/screen.css" />
-
-    	<link rel="stylesheet" href="leaflet_dist/MarkerCluster.css" />
-    	<link rel="stylesheet" href="leaflet_dist/MarkerCluster.Default.css" />
-    	<script src="leaflet_dist/leaflet.markercluster-src.js"></script>
-    	<script src="org-locations.js"></script>
-
-    </head>
-    <body>
-
-    	<div id="map"></div>
-    	<span>Mouse over a cluster to see the bounds of its children and click a cluster to zoom to those bounds</span>
-    	<script type="text/javascript">
-    		var tiles = L.tileLayer('http://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-              maxZoom: 18,
-              attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
-                    }),
-    			latlng = L.latLng(30, 10);
-    		var map = L.map('map', {center: latlng, zoom: 0.7, layers: [tiles]});
-    		var markers = L.markerClusterGroup({
-    			showCoverageOnHover: false,
-    			maxClusterRadius: 80
-    			});
-    		for (var i = 0; i < addressPoints.length; i++) {
-    			var a = addressPoints[i];
-    			var title = a[0];
-    			var marker = L.marker(new L.LatLng(a[1], a[2]), { title: title });
-    			marker.bindPopup(title);
-    			markers.addLayer(marker);
-    		}
-    		map.addLayer(markers);
-    		map.zoomIn();
-    	</script>
-    </body>
-    </html>
-    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talk map</title>
+<style>
+body{font:16px/1.7 "Segoe UI",Arial,sans-serif;margin:0;color:#123437}
+#map{height:425px;background:#eff8f6}
+#map[hidden]{display:none}
+ul{padding:20px 28px 28px;list-style:none;background:#eff8f6;margin:0}
+li a{display:block;border-bottom:1px solid #d3e6e1;color:#15655c;padding:10px 0;text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="map" hidden></div>
+<ul id="locations"></ul>
+<script src="org-locations.js"></script>
+<script>
+const list=document.getElementById('locations');
+addressPoints.forEach(([name,y,x])=>{
+ const a=document.createElement('a');
+ a.textContent=name+' ↗';a.href='https://www.openstreetmap.org/?mlat='+y+'&mlon='+x+'#map=11/'+y+'/'+x;
+ a.target='_blank';a.rel='noopener noreferrer';
+ const li=document.createElement('li');li.append(a);list.append(li);
+});
+if(location.protocol!=='file:'){
+ const style=document.createElement('link');style.rel='stylesheet';style.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.append(style);
+ const js=document.createElement('script');js.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+ js.onload=()=>{
+  if(!window.L)return;
+  const target=document.getElementById('map');target.hidden=false;
+  const map=L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  map.fitBounds(addressPoints.map(([_,y,x])=>[y,x]),{padding:[30,30]});
+  addressPoints.forEach(([name,y,x])=>L.marker([y,x],{title:name}).bindPopup(name).addTo(map));
+ };
+ document.head.append(js);
+}
+</script>
+</body>
+</html>

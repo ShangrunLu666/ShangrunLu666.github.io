@@ -1,71 +1,24 @@
 {% include base_path %}
-
-{% if post.header.teaser %}
-  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-  {% assign teaser = site.teaser %}
-{% endif %}
-
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
-{% assign heading_tag = include.heading_tag | default: "h2" %}
-
-<div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if include.type == "grid" and teaser %}
-      <div class="archive__item-teaser">
-        <img src=
-          {% if teaser contains "://" %}
-            "{{ teaser }}"
-          {% else %}
-            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-          {% endif %}
-          alt="">
-      </div>
-    {% endif %}
-
-    <{{ heading_tag }} class="archive__item-title" itemprop="headline">
-      {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+{% assign tag_name = include.heading_tag | default: 'h3' %}
+<article class="record {{ post.collection | escape }}" data-entry>
+  <div class="record-body">
+    {% if post.date %}<div class="data-line"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.venue %}<span>{{ post.venue }}</span>{% endif %}</div>{% endif %}
+    <{{ tag_name }}><a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title | escape }}</a></{{ tag_name }}>
+    {% if post.collection == 'publications' %}
+      {% include authors.html paper=post %}
+      {% if post.excerpt or post.citation %}
+      <details class="abstract"><summary>{% if post.category == 'patent' %}专利说明{% else %}摘要与引用{% endif %}</summary>
+        {{ post.excerpt | markdownify }}
+        {% if post.citation %}<p class="cite">{{ post.citation | replace: 'Advanced Materilas', 'Advanced Materials' }}</p>{% endif %}
+      </details>
       {% endif %}
-    </{{ heading_tag }}>
-    
-    {% if post.read_time %}
-      <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
-
-        {% if post.collection == 'sharing' %}
-          <p class="archive__item-meta">{{ post.type }} <span aria-hidden="true">&middot;</span> <i>{{ post.venue }}</i>{% unless include.hide_year %} <span aria-hidden="true">&middot;</span> {{ post.date | default: "1900-01-01" | date: "%Y" }}{% endunless %}</p>
-        {% elsif post.collection == 'publications' %}
-          <p class="archive__item-meta">Published in <i>{{ post.venue }}</i>{% unless include.hide_year %} <span aria-hidden="true">&middot;</span> {{ post.date | default: "1900-01-01" | date: "%Y" }}{% endunless %}</p>
-        {% elsif post.date %}
-          <p class="archive__item-meta"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-
-    {% if post.excerpt and site.read_more != 'enabled' %}
-      <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
-    {% elsif post.excerpt and site.read_more == 'enabled' %}
-      <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
-    {% endif %}
-    
-    {% if post.citation and post.paperurl and post.slidesurl %}
-      <p class="archive__item-links">Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.slidesurl }}">Download Slides</a></p>
-    {% elsif post.citation and post.paperurl %}
-      <p class="archive__item-links">Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a></p>
-    {% elsif post.citation and post.slidesurl %}
-      <p class="archive__item-links">Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}">Download Slides</a></p>
-    {% elsif post.citation %}
-      <p class="archive__item-links">Recommended citation: {{ post.citation }}</p>
-    {% elsif post.paperurl %}
-      <p class="archive__item-links"><a href="{{ post.paperurl }}">Download Paper</a></p>
-    {% elsif post.slidesurl %}
-      <p class="archive__item-links"><a href="{{ post.slidesurl }}">Download Slides</a></p>
-    {% endif %}
-
-  </article>
-</div>
+  </div>
+  <div class="files">
+    {% if post.collection == 'sharing' %}
+      {{ post.content | markdownify | replace: 'Download PDF', 'PDF' | replace: 'Download PPT', 'Slides' | replace: '、', ' ' }}
+    {% elsif post.paperurl %}<a href="{{ post.paperurl }}">{% if post.paperurl contains 'doi.org' %}DOI{% else %}PDF{% endif %}</a>
+    {% else %}<a href="{{ base_path }}{{ post.url }}" aria-label="打开 {{ post.title | escape }}">→</a>{% endif %}
+    {% if post.slidesurl %}<a href="{{ post.slidesurl }}">Slides</a>{% endif %}
+  </div>
+</article>

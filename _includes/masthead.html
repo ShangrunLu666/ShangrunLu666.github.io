@@ -1,16 +1,11 @@
-{% include base_path %}
-<header class="home-header home-wrap">
-  <a class="home-brand" href="{{ base_path }}/" aria-label="Shangrun Lu homepage">
-    <img src="{{ base_path }}/images/profile.png" alt="路尚润" width="44" height="44">
-    <span>{{ site.title }}<span class="home-brand-sub">RESEARCH PROFILE</span></span>
+<header class="wrap mast">
+  <a class="signature" href="{{ base_path }}/" aria-label="Shangrun Lu · 路尚润">
+    <img src="{{ base_path }}/images/profile.png" width="45" height="45" alt="">
+    <b>路尚润</b><i aria-hidden="true">路</i>
   </a>
-  <nav class="home-nav" aria-label="Main navigation">
-    {% include navigation-links.html %}
-  </nav>
-  <details class="home-mobile-menu">
-    <summary>Menu <span aria-hidden="true">＋</span></summary>
-    <nav aria-label="Mobile navigation">
-      {% include navigation-links.html %}
-    </nav>
+  <nav aria-label="主导航" class="desktop-nav">{% include navigation-links.html %}</nav>
+  <details class="mobile-menu">
+    <summary aria-label="页面导航"><span></span></summary>
+    <nav aria-label="手机导航">{% include navigation-links.html %}</nav>
   </details>
 </header>

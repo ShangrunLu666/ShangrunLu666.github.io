@@ -1,0 +1,19 @@
+<div class="directory">
+  <nav aria-label="本页目录">
+    {% if page.url == '/life/' %}
+      {% assign moments = site.life | sort: 'date' | reverse | group_by_exp: 'm', "m.date | date: '%Y'" %}
+      {% for year in moments %}<a href="#life-year-{{ year.name }}">{{ year.name }}</a>{% endfor %}
+    {% else %}
+      {% for item in include.groups %}
+        {% assign matching = include.records | where: 'category', item[0] %}
+        {% if matching.size > 0 %}<a href="#{{ include.key }}-category-{{ item[0] }}">{{ item[1].title }}</a>{% endif %}
+      {% endfor %}
+    {% endif %}
+  </nav>
+  {% if page.url == '/publications/' or page.url == '/sharing/' %}
+    <label class="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      <input type="search" autocomplete="off" aria-label="筛选本页" placeholder="{% if page.url == '/publications/' %}标题、作者或期刊{% else %}搜索资料{% endif %}">
+    </label>
+  {% endif %}
+</div>
+<p class="search-note" aria-live="polite" hidden></p>

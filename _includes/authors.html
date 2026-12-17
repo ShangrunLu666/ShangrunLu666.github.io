@@ -1,0 +1,8 @@
+{% assign ref = include.paper.citation %}
+{% if ref contains include.paper.title %}
+  <p class="authors">{{ ref | split: include.paper.title | first | strip | escape | replace: 'S. Lu', '<strong>S. Lu</strong>' }}</p>
+{% elsif ref contains '基于耳' %}
+  <p class="authors">{{ ref | split: '基于耳' | first | escape | replace: '路尚润', '<strong>路尚润</strong>' }}</p>
+{% elsif ref %}
+  <p class="authors">{{ ref | escape | replace: 'Shangrun Lu', '<strong>Shangrun Lu</strong>' }}</p>
+{% endif %}
