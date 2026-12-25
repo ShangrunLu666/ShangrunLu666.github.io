@@ -17,7 +17,8 @@
   <div class="files">
     {% if post.collection == 'sharing' %}
       {{ post.content | markdownify | replace: 'Download PDF', 'PDF' | replace: 'Download PPT', 'Slides' | replace: '、', ' ' }}
-    {% elsif post.paperurl %}<a href="{{ post.paperurl }}">{% if post.paperurl contains 'doi.org' %}DOI{% else %}PDF{% endif %}</a>
+    {% elsif post.doiurl or post.paperurl %}
+      {% include publication-links.html paper=post %}
     {% else %}<a href="{{ base_path }}{{ post.url }}" aria-label="打开 {{ post.title | escape }}">→</a>{% endif %}
     {% if post.slidesurl %}<a href="{{ post.slidesurl }}">Slides</a>{% endif %}
   </div>

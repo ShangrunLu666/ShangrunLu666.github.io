@@ -11,7 +11,10 @@
           <div class="venue">{{ paper.venue }} <i></i> {{ paper.date | date: '%Y' }}</div>
           <h3><a href="{{ base_path }}{{ paper.url }}">{{ item.label }}</a></h3>
           <a class="eng" href="{{ base_path }}{{ paper.url }}" lang="en">{{ paper.title }}</a>
-          <a class="folio" href="{{ paper.paperurl }}" aria-label="{{ item.label }} PDF">{{ item.credit | split: '·' | last | strip }} <span class="out" aria-hidden="true">↗</span></a>
+          <div class="folio">
+            <span>{{ item.credit | split: '·' | last | strip }}</span>
+            <span class="paper-links">{% include publication-links.html paper=paper %}</span>
+          </div>
         </div>
       </article>
     {% endfor %}
@@ -25,7 +28,7 @@
     <article class="selected">
       <div class="journal"><time>{{ paper.date | date: '%Y.%m.%d' }}</time>{{ paper.venue }}</div>
       <div><h3><a href="{{ base_path }}{{ paper.url }}">{{ paper.title }}</a></h3>{% include authors.html paper=paper %}</div>
-      <a class="pdf" href="{{ paper.paperurl }}">PDF <span class="out" aria-hidden="true">↗</span></a>
+      <div class="paper-links">{% include publication-links.html paper=paper %}</div>
     </article>
   {% endfor %}
 </section>

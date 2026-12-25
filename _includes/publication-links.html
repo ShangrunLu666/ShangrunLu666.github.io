@@ -1,0 +1,15 @@
+{% assign doi_url = include.paper.doiurl %}
+{% assign pdf_url = include.paper.paperurl %}
+{% comment %}Older records may use paperurl for the journal article itself.{% endcomment %}
+{% if pdf_url contains 'doi.org/' %}
+  {% assign doi_url = doi_url | default: pdf_url %}
+  {% assign pdf_url = nil %}
+{% endif %}
+{% if doi_url %}
+  {% assign doi_label = include.doi_label | default: 'DOI' %}
+  <a href="{{ doi_url | escape }}" aria-label="{{ doi_label }} · {{ include.paper.title | escape }}" title="期刊原文">{{ doi_label }}</a>
+{% endif %}
+{% if pdf_url %}
+  {% assign pdf_label = include.pdf_label | default: 'PDF' %}
+  <a href="{{ pdf_url | escape }}" aria-label="{{ pdf_label }} · {{ include.paper.title | escape }}">{{ pdf_label }}</a>
+{% endif %}
