@@ -12,7 +12,10 @@ layout: default
   {% endif %}
   {% if page.collection == 'publications' %}
     {% include authors.html paper=page %}
-    <div class="files">{% if page.paperurl %}<a href="{{ page.paperurl }}">{% if page.paperurl contains 'doi.org' %}View article · DOI{% else %}Download PDF{% endif %}</a>{% endif %}{% if page.slidesurl %}<a href="{{ page.slidesurl }}">Slides</a>{% endif %}</div>
+    <div class="files">
+      {% include publication-links.html paper=page doi_label="View article · DOI" pdf_label="Download PDF" %}
+      {% if page.slidesurl %}<a href="{{ page.slidesurl }}">Slides</a>{% endif %}
+    </div>
   {% endif %}
   {% if page.image %}
   <div class="photo-row">
