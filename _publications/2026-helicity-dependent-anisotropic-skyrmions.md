@@ -6,6 +6,7 @@ permalink: /publication/Helicity‐Dependent Ellipticity and Interstitial Vortic
 excerpt: 'By confining magnetic skyrmions in FeNiPdP nanostripes, we realize distinct morphological evolution of skyrmions with opposite helicities, thereby breaking their otherwise symmetric shape response. We further identify the emergence of inter-skyrmion surface vortices at high magnetic fields and demonstrate their subsequent splitting. These findings provide a theoretical basis for multistate control and morphology engineering of topological spin textures.'
 date: 2026-09-30
 venue: 'Advanced Materials'
+doiurl: 'https://doi.org/10.1002/adma.75203'
 paperurl: 'https://ShangrunLu666.github.io/files/2026-helicity-dependent-anisotropic-skyrmions.pdf'
 citation: 'S. Lu, Q. Luo, Y. Liu, S. Fan, H. Lu, J. Liu, G. Han, X. Tian, F. Meng, Z. Luo, J. Yang, Y. Hou, L. Peng. Helicity‐Dependent Ellipticity and Interstitial Vortices in Confined Anisotropic Skyrmions. Advanced Materilas, e75203 (2026).'
 ---

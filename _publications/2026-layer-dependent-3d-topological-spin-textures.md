@@ -6,6 +6,7 @@ permalink: /publication/Interaction Between Three‐Dimensional Topological Spin
 excerpt: 'From the perspective of three-dimensional layer-dependent internal interactions, we reveal the mechanism governing the real-space lattice symmetry of an emerging topological texture, the hybrid string. The layer-dependent sign reversal of the interaction gives rise to competing repulsive and attractive interactions. Bloch points define the critical layers separating repulsion from attraction and thereby determine which interaction dominates, ultimately driving the lattice phase transition.'
 date: 2026-09-03
 venue: 'Advanced Materials'
+doiurl: 'https://doi.org/10.1002/adma.74896'
 paperurl: 'https://ShangrunLu666.github.io/files/2026-layer-dependent-3d-topological-spin-textures.pdf'
 citation: 'S. Lu, Y. Hou, J. Masell, X. Zhang, Q. Luo, S. Fan, W. Zhao, Z. Luo, J. Yang, Y. Hou, L. Peng. Interaction Between Three‐Dimensional Topological Spin Textures With Layer‐Dependent Sign Change Tunes Lattice Symmetry. Advanced Materilas, e74896 (2026).'
 ---
