@@ -73,15 +73,17 @@ main{flex:1;overflow-wrap:anywhere}
 .venue i{margin:0 8px;width:3px;height:3px}
 .legend h3{font:500 21px/1.35 var(--font);margin:11px 0 7px;letter-spacing:.3px}
 .eng{display:block;font:400 15.25px/1.27 var(--reading);letter-spacing:-.1px;color:var(--soft);text-wrap:pretty}
-.folio{color:var(--soft);display:inline-block;font-size:12.5px;margin-top:9px}
-.folio .out{color:var(--sea)}
+.folio,.paper-links{display:flex;align-items:center;gap:12px}
+.folio{color:var(--soft);flex-wrap:wrap;font-size:12.5px;margin-top:9px}
+.paper-links{color:var(--sea);white-space:nowrap}
+.paper-links a:after{content:"↗";margin-left:4px;font-family:"Segoe UI Symbol",sans-serif}
 .selections,.selected,.timeline,.home-sharing,.entry,.fields,.home-disclosure,.record,.memory,.directory,.archive__year,.archive__section-items,.page__share,.pagination{border-top:1px solid var(--hair)}
-.selected{display:grid;grid-template-columns:20% auto 58px;gap:25px;padding:23px 0}
+.selected{display:grid;grid-template-columns:20% minmax(0,1fr) max-content;gap:25px;padding:23px 0}
 .selected h3{font-size:23px;line-height:1.22;letter-spacing:-.2px}
-.journal,.pdf{color:var(--sea);font-size:14px;font-weight:500}
+.journal,.selected .paper-links{color:var(--sea);font-size:14px;font-weight:500}
 .journal time{color:var(--soft);display:block;font-weight:400;margin-bottom:4px}
 time{font-variant-numeric:tabular-nums}
-.pdf{align-self:start;text-align:right;white-space:nowrap}
+.selected .paper-links{align-self:start}
 .authors{font-size:14.5px;color:var(--soft);margin-top:9px;line-height:1.5}
 .authors strong{color:var(--ink)}
 .timeline{padding-bottom:38px}
@@ -294,11 +296,12 @@ td,th{padding:.45em;text-align:left;border-bottom:1px solid var(--hair)}
   .venue i{margin:0 4px}
   .legend h3{font-size:clamp(13px,3.7vw,17px);letter-spacing:0;margin:5px 0 0}
   .eng{display:none}
-  .folio{font-size:12px;margin:3px 0 0;line-height:1.35}
-  .selected{grid-template-columns:1fr 53px;gap:9px;padding:16px 0}
+  .folio{gap:9px;font-size:12px;margin:3px 0 0;line-height:1.35}
+  .folio .paper-links a:after{content:none}
+  .selected{grid-template-columns:minmax(0,1fr) max-content;gap:9px;padding:16px 0}
   .selected>div:nth-child(2){grid-row:2;grid-column:1/-1}
   .selected h3{font-size:20px}
-  .journal,.pdf{font-size:12px}
+  .journal,.selected .paper-links{font-size:12px}
   .journal time{display:inline;margin-right:10px}
   .authors{font-size:13px;line-height:1.54;margin-top:7px}
   .timeline,.cv-covers{grid-template-columns:1fr;gap:0}
@@ -351,6 +354,7 @@ td,th{padding:.45em;text-align:left;border-bottom:1px solid var(--hair)}
   .section-life .memory:has(.venue) .photo-row{display:flex;gap:11px;flex-direction:column}
   .section-life .memory:has(.venue) .photo img{max-height:260px}
   .reader{padding:27px 0 38px}
+  .reader>.files:has(a+a) a{font-size:14px;padding:9px 12px;gap:6px}
   .reader h1,.reader.with-photo h1{font-size:31px;line-height:1.14}
   .reader .photo-row{display:block;margin-top:18px}
   .reader .photo img{max-height:400px;margin-bottom:17px}
@@ -365,6 +369,7 @@ td,th{padding:.45em;text-align:left;border-bottom:1px solid var(--hair)}
   [lang="en"]>.cover strong{font-size:40px}
 }
 @media(max-width:365px){
+  .publications:has(.abstract:not([open])) .files:has(a+a){float:none;margin-top:6px}
   .kicker{font-size:9px}
   .cv-action svg{display:none}
   .affil span:before{margin:0 6px}
